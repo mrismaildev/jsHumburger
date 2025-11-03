@@ -10,7 +10,24 @@
 </head>
 
 <body>
+  <!-- <div id="main"></div>
 
+  <div id="none">
+    text content
+    <span style="display:none;">Ismail</span>
+  </div>
+
+  <div class="flip-card">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <h2>Front Side</h2>
+      </div>
+      <div class="flip-card-back">
+        <h2>Back Side</h2>
+        <p>This is the back content!</p>
+      </div>
+    </div>
+  </div> -->
 
 
   <!-- <div class="addToCart">
@@ -41,7 +58,7 @@
 
   </div> -->
 
-  <nav>
+  <!-- <nav>
     <div class="hambarger" id="hambarger">
       <span></span>
       <span></span>
@@ -64,12 +81,76 @@
     <li class="current">3</li>
     <li>4</li>
     <li>5</li>
-  </ul>
-  <script src="app.js">
-  </script>
+  </ul> -->
+
+
+  <!-- Overlay -->
+  <div class="popup-overlay" id="popupOverlay"></div>
+
+  <!-- Popup Wrapper -->
+  <div class="popup-container" id="popupContainer">
+
+    <!-- STEP 1: Select Brand -->
+    <div class="popup-step active" id="step1">
+      <div class="head">
+        <h2>Select Your Brand</h2>
+        <button class="close-btn" id="closePopup">&times;</button>
+      </div>
+
+      <div class="models-grid">
+        <div class="model-card" data-brand="tesla" onclick="selectBrand(this)">
+          <img src="imges/yellow.jpg" alt="Tesla">
+        </div>
+        <div class="model-card" data-brand="bmw" onclick="selectBrand(this)">
+          <img src="imges/mercedes.jpg" alt="BMW">
+        </div>
+        <div class="model-card" data-brand="mercedes" onclick="selectBrand(this)">
+          <img src="imges/pexels-mikebirdy-892522.jpg" alt="Mercedes">
+        </div>
+      </div>
+
+      <button class="continue-btn" id="toStep2">Continue</button>
+    </div>
+
+    <!-- STEP 2: Select Car Model -->
+    <div class="popup-step" id="step2">
+      <div class="head">
+        <button class="back-btn" id="backToStep1">&larr;</button>
+        <h2>Select Your Car</h2>
+      </div>
+
+      <div class="models-grid" id="carList">
+        <!-- JS দিয়ে ডায়নামিক কার অপশন লোড হবে -->
+      </div>
+
+      <button class="continue-btn" id="toStep3">Continue</button>
+    </div>
+
+    <!-- STEP 3: Final Image -->
+    <div class="popup-step" id="step3">
+      <div class="head">
+        <button class="back-btn" id="backToStep2">&larr;</button>
+        <h2>Your Selected Car</h2>
+      </div>
+
+      <div class="car-preview" id="carPreview">
+        <!-- Selected car image এখানে show হবে -->
+      </div>
+
+      <button class="continue-btn" id="finishBtn">Finish</button>
+    </div>
+  </div>
+
+  <!-- Trigger Button -->
+  <button id="openPopup" class="open-btn">Open Popup</button>
 
 
 
+
+
+
+
+  <script src="app.js"> </script>
 
 </body>
 
